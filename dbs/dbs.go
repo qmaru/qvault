@@ -52,6 +52,11 @@ func CreateDB() error {
 	return db.CreateTable(tables)
 }
 
+func EnableWAL() error {
+	_, err := GetDB().Exec("PRAGMA journal_mode=WAL;")
+	return err
+}
+
 func Vacuum() error {
 	_, err := GetDB().Exec("VACUUM;")
 	return err
