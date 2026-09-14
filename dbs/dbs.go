@@ -51,3 +51,8 @@ func CreateDB() error {
 
 	return db.CreateTable(tables)
 }
+
+func Vacuum() error {
+	_, err := GetDB().Exec("VACUUM;")
+	return err
+}

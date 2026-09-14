@@ -16,6 +16,7 @@ func NewCmd() *cobra.Command {
 
 	cmd.AddCommand(
 		createDB(),
+		vacuumDB(),
 	)
 
 	return cmd
@@ -33,6 +34,20 @@ func createDB() *cobra.Command {
 
 			err = dbs.CreateIndexes()
 			if err != nil {
+				log.Fatal(err)
+			}
+		},
+	}
+
+	return cmd
+}
+
+func vacuumDB() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "vacuum",
+		Short: "vacuum the database",
+		Run: func(cmd *cobra.Command, args []string) {
+			if err := dbs.Vacuum(); err != nil {
 				log.Fatal(err)
 			}
 		},
