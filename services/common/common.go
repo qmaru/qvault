@@ -3,16 +3,16 @@ package common
 import (
 	"os"
 	"strings"
+	"sync"
 
 	"qvault/utils"
 
 	"github.com/qmaru/minitools/v2/hashx/blake3"
 )
 
-func GetMasterKey() ([]byte, error) {
-	key := os.Getenv("MASTER_KEY")
-	return utils.ValidateMasterKey(key)
-}
+var GetMasterKey = sync.OnceValues(func() ([]byte, error) {
+	return utils.ValidateMasterKey(os.Getenv("MASTER_KEY"))
+})
 
 func HashAPIKey(apiKey string) (string, error) {
 	hash := blake3.New()
