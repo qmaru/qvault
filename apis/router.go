@@ -26,6 +26,7 @@ func Run() error {
 
 	api := e.Group("/api/v1")
 	api.GET("/health", health.Health)
+	api.HEAD("/health", health.Health)
 
 	secretGroup := api.Group("/secrets", AuthMiddleware)
 	secretGroup.GET("", secret.ListKeys)
